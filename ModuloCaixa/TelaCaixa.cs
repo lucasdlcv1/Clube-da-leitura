@@ -1,17 +1,23 @@
+using ClubeDaLeitura.ConsoleApp.Compartilhado;
+using ClubeDaLeitura.ConsoleApp.ModuloRevista;
+
 namespace ClubeDaLeitura.ConsoleApp.ModuloCaixa;
 
 public class TelaCaixa
 {
-    private RepositorioCaixa repositorioCaixa;
+    private readonly RepositorioCaixa repositorioCaixa;
 
-    public TelaCaixa(RepositorioCaixa repositorioCaixa)
+    private readonly RepositorioRevista repositorioRevista;
+
+    public TelaCaixa(RepositorioCaixa repositorioCaixa, RepositorioRevista repositorioRevista)
     {
         this.repositorioCaixa = repositorioCaixa;
+        this.repositorioRevista = repositorioRevista;
     }
 
     public string? ObterOpcaoMenu()
     {
-        Console.Clear();
+        //Console.Clear();
         Console.WriteLine("------------------------------");
         Console.WriteLine("Gestão de Caixas");
         Console.WriteLine("------------------------------");
@@ -28,14 +34,27 @@ public class TelaCaixa
         return opcaoMenuInterno;
     }
 
-    public void CadastrarCaixa()
+    public void Cadastrar()
     {
-        Console.Clear();
+        //Console.Clear();
         Console.WriteLine("-------------------------------");
         Console.WriteLine("Cadastro de Caixa");
         Console.WriteLine("-------------------------------");
 
         Caixa novaCaixa = ObterDadosCadastrais();
+
+        EntidadeBase[] caixas = repositorioCaixa.SelecionarTodos();
+
+        for (int i = 0; i < caixas.Length; i++)
+        {
+            if (caixas[i] != null && ((Caixa)caixas[i]).Etiqueta.ToLower() == novaCaixa.Etiqueta.ToLower())
+            {
+                Console.WriteLine($"Já existe uma caixa cadastrada com a etiqueta \"{novaCaixa.Etiqueta}\". Por favor, escolha uma etiqueta diferente.");
+                Console.WriteLine("Digite enter para continuar...");
+                Console.ReadLine();
+                return;
+            }
+        }
 
         repositorioCaixa.Cadastrar(novaCaixa);
 
@@ -43,10 +62,9 @@ public class TelaCaixa
         Console.WriteLine("Digite enter para continuar...");
         Console.ReadLine();
     }
-
     public void Editar()
     {
-        Console.Clear();
+        //Console.Clear();
         Console.WriteLine("-------------------------------");
         Console.WriteLine("Edição de Caixa");
         Console.WriteLine("-------------------------------");
@@ -57,6 +75,19 @@ public class TelaCaixa
         int idSelecionado = Convert.ToInt32(Console.ReadLine());
 
         Caixa caixaAtualizada = ObterDadosCadastrais();
+
+        EntidadeBase[] caixas = repositorioCaixa.SelecionarTodos();
+
+        for (int i = 0; i < caixas.Length; i++)
+        {
+            if (caixas[i] != null && ((Caixa)caixas[i]).Id != idSelecionado && ((Caixa)caixas[i]).Etiqueta.ToLower() == caixaAtualizada.Etiqueta.ToLower())
+            {
+                Console.WriteLine($"Já existe uma caixa cadastrada com a etiqueta \"{caixaAtualizada.Etiqueta}\". Por favor, escolha uma etiqueta diferente.");
+                Console.WriteLine("Digite enter para continuar...");
+                Console.ReadLine();
+                return;
+            }
+        }
 
         repositorioCaixa.Editar(idSelecionado, caixaAtualizada);
 
@@ -70,7 +101,7 @@ public class TelaCaixa
 
     internal void Excluir()
     {
-        Console.Clear();
+        //Console.Clear();
         Console.WriteLine("-------------------------------");
         Console.WriteLine("Exclusão de Caixa");
         Console.WriteLine("-------------------------------");
@@ -79,6 +110,27 @@ public class TelaCaixa
 
         Console.Write("Digite o ID da caixa que deseja excluir: ");
         int idSelecionado = Convert.ToInt32(Console.ReadLine());
+
+        EntidadeBase[] revistas = repositorioRevista.SelecionarTodos();
+
+        for (int i = 0; i < revistas.Length; i++)
+        {
+            Revista r = (Revista)revistas[i];
+
+            if (r == null)
+                continue;
+
+            if (r.Caixa != null && r.Caixa.Id == idSelecionado)
+            {
+                Console.WriteLine("---------------------------------");
+                Console.WriteLine("Não é possível excluir uma caixa com revistas vinculadas!");
+                Console.WriteLine("---------------------------------");
+                Console.WriteLine("Digite ENTER para continuar");
+                Console.ReadLine();
+
+                return;
+            }
+        }
 
         repositorioCaixa.Excluir(idSelecionado);
 
@@ -92,7 +144,7 @@ public class TelaCaixa
     {
         if (deveExibirCabecalho)
         {
-            Console.Clear();
+            //Console.Clear();
             Console.WriteLine("-------------------------------");
             Console.WriteLine("Visualização de Caixas");
             Console.WriteLine("-------------------------------");
@@ -104,11 +156,11 @@ public class TelaCaixa
             "ID", "Etiqueta", "Cor", "Dias de Empréstimo"
         );
 
-        Caixa[] registros = repositorioCaixa.SelecionarTodos();
+        EntidadeBase[] registros = repositorioCaixa.SelecionarTodos();
 
         for (int i = 0; i < registros.Length; i++)
         {
-            Caixa caixa = registros[i];
+            Caixa caixa = (Caixa)registros[i];
 
             if (caixa != null)
             {

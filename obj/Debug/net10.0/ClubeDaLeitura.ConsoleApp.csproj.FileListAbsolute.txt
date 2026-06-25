@@ -12,3 +12,4 @@ C:\Users\Lucas\Desktop\Lucas\Academia do Programador 2026\clube-da-leitura-2026-
 C:\Users\Lucas\Desktop\Lucas\Academia do Programador 2026\clube-da-leitura-2026-0\ClubeDaLeitura.ConsoleApp\obj\Debug\net10.0\ClubeDaLeitura.ConsoleApp.pdb
 C:\Users\Lucas\Desktop\Lucas\Academia do Programador 2026\clube-da-leitura-2026-0\ClubeDaLeitura.ConsoleApp\obj\Debug\net10.0\ClubeDaLeitura.ConsoleApp.genruntimeconfig.cache
 C:\Users\Lucas\Desktop\Lucas\Academia do Programador 2026\clube-da-leitura-2026-0\ClubeDaLeitura.ConsoleApp\obj\Debug\net10.0\ref\ClubeDaLeitura.ConsoleApp.dll
+C:\Users\Lucas\Desktop\Lucas\Academia do Programador 2026\clube-da-leitura-2026-0\ClubeDaLeitura.ConsoleApp\obj\Debug\net10.0\ClubeDaLeitura.ConsoleApp.sourcelink.json

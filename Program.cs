@@ -1,32 +1,37 @@
 ﻿using ClubeDaLeitura.ConsoleApp.Compartilhado;
 using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
+using ClubeDaLeitura.ConsoleApp.ModuloRevista;
 
 RepositorioCaixa repositorioCaixa = new RepositorioCaixa();
+RepositorioRevista repositorioRevista = new RepositorioRevista();
 
-TelaCaixa telaCaixa = new TelaCaixa(repositorioCaixa);
+Caixa caixaTeste = new Caixa("Ação", "Vermelho", 5);
+Revista revistaTeste = new Revista("Action Comics", 1, 1976, caixaTeste);
+
+repositorioCaixa.Cadastrar(caixaTeste);
+repositorioRevista.Cadastrar(revistaTeste);
+
+TelaCaixa telaCaixa = new TelaCaixa(repositorioCaixa, repositorioRevista);
+TelaRevista telaRevista = new TelaRevista(repositorioRevista, repositorioCaixa);
 
 TelaPrincipal telaPrincipal = new TelaPrincipal();
+
 
 while (true)
 {
 
     string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
 
-    if (opcaoMenuPrincipal == "s")
-        break;
-
 
     while (true)
     {
+
         if (opcaoMenuPrincipal == "1")
         {
             string? opcaoMenuInterno = telaCaixa.ObterOpcaoMenu();
 
-            if (opcaoMenuInterno == "s")
-                break;
-
             if (opcaoMenuInterno == "1")
-                telaCaixa.CadastrarCaixa();
+                telaCaixa.Cadastrar();
 
             else if (opcaoMenuInterno == "2")
                 telaCaixa.Editar();
@@ -37,13 +42,48 @@ while (true)
             else if (opcaoMenuInterno == "4")
                 telaCaixa.VisualizarTodos(true);
 
+            else if (opcaoMenuInterno == "5")
+                break;
+
             else
+            {
                 Console.WriteLine("Opção inválida. Por favor, tente novamente.");
+                Console.ReadLine();
+                break;
+            }
 
         }
         else if (opcaoMenuPrincipal == "2")
-            Console.WriteLine("Opção 2 selecionada: Cadastrar Revista");
-        // Lógica para cadastrar revista
+        {
+            //Console.Clear();
+            string? opcaoMenuInterno = telaRevista.ObterOpcaoMenu();
+
+            if (opcaoMenuInterno == "s")
+                break;
+
+            if (opcaoMenuInterno == "1")
+                telaRevista.Cadastrar();
+
+            else if (opcaoMenuInterno == "2")
+                telaRevista.Editar();
+
+            else if (opcaoMenuInterno == "3")
+                telaRevista.Excluir();
+
+            else if (opcaoMenuInterno == "4")
+                telaRevista.VisualizarTodos(true);
+
+            else if (opcaoMenuInterno == "5")
+                break;
+
+            else
+            {
+                Console.WriteLine("Opção inválida. Por favor, tente novamente.");
+                Console.ReadLine();
+                break;
+            }
+
+        }
         else if (opcaoMenuPrincipal == "3")
             Console.WriteLine("Opção 3 selecionada: Gerenciar amigos");
         // Lógica para gerenciar amigos
@@ -51,7 +91,10 @@ while (true)
             Console.WriteLine("Opção 4 selecionada: Gerenciar empréstimos");
         // Lógica para gerenciar empréstimos
         else
+        {
             Console.WriteLine("Opção inválida. Por favor, tente novamente.");
+            break;
+        }
     }
 
 }
