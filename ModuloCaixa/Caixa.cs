@@ -14,7 +14,6 @@ public class Caixa : EntidadeBase
     // Toda instancia que for criada a partir dessa classe, obrigatoriamente deve passar os parametros do construtor
     public Caixa(string etiqueta, string cor, int diasDeEmprestimo)
     {
-
         Etiqueta = etiqueta;
         Cor = cor;
         DiasDeEmprestimo = diasDeEmprestimo;

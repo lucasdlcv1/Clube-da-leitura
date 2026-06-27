@@ -4,6 +4,9 @@ public static class GeradorDeIDs
 {
     private static int contador = 0;
     private static int contadorRevistas = 0;
+    private static int contadorIdsAmigo = 0;
+
+    private static int contadorEmprestimos = 0;
 
     public static int GerarID()
     {
@@ -17,5 +20,16 @@ public static class GeradorDeIDs
         return contadorRevistas;
     }
 
+    public static int ObterIdAmigo()
+    {
+        contadorIdsAmigo++;
+        return contadorIdsAmigo;
+    }
+
+    public static int ObterIdEmprestimo()
+    {
+        contadorEmprestimos++;
+        return contadorEmprestimos;
+    }
 }
 
