@@ -1,54 +1,18 @@
+using ClubeDaLeitura.ConsoleApp.Compartilhado;
 using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
 
 namespace ClubeDaLeitura.ConsoleApp.ModuloRevista;
 
-public class TelaRevista
+public class TelaRevista : TelaBase
 {
     private readonly RepositorioRevista repositorioRevista;
     private readonly RepositorioCaixa repositorioCaixa;
-    public TelaRevista(RepositorioRevista repositorioRevista, RepositorioCaixa repositorioCaixa)
+    public TelaRevista(RepositorioRevista repositorioRevista, RepositorioCaixa repositorioCaixa) : base("Revista", repositorioRevista)
     {
         this.repositorioRevista = repositorioRevista;
         this.repositorioCaixa = repositorioCaixa;
     }
 
-    public string? ObterOpcaoMenu()
-    {
-        //Console.Clear();
-        Console.WriteLine("------------------------------");
-        Console.WriteLine("Gestão de Revistas");
-        Console.WriteLine("------------------------------");
-        Console.WriteLine("1 - Cadastrar revista");
-        Console.WriteLine("2 - Editar revista");
-        Console.WriteLine("3 - Excluir revista");
-        Console.WriteLine("4 - Visualizar revistas");
-        Console.WriteLine("5 - Sair");
-        Console.WriteLine("------------------------------");
-        Console.Write("Digite a opção desejada: ");
-
-        string? opcaoMenuInterno = Console.ReadLine()?.ToUpper();
-
-        return opcaoMenuInterno;
-    }
-
-    public void Cadastrar()
-    {
-        //Console.Clear();
-        Console.WriteLine("------------------------------");
-        Console.WriteLine("Cadastro de Revistas");
-        Console.WriteLine("------------------------------");
-
-        Revista novaRevista = ObterDadosCadastrais();
-        repositorioRevista.Cadastrar(novaRevista);
-
-        Console.WriteLine("------------------------------");
-        Console.WriteLine($"O registro \"{novaRevista.Titulo}\" foi cadastrado com sucesso!");
-        Console.WriteLine("------------------------------");
-
-        Console.WriteLine("Digite enter para continuar...");
-        Console.ReadLine();
-
-    }
 
 
     public void Editar()
@@ -66,7 +30,7 @@ public class TelaRevista
         int idSelecionado = Convert.ToInt32(Console.ReadLine());
 
         // 2. obter os novos dados da revista
-        Revista revistaAtualizada = ObterDadosCadastrais();
+        Revista revistaAtualizada = (Revista)ObterDadosCadastrais();
 
         // 3. armazenar os novos dados no repositório
 
@@ -76,25 +40,7 @@ public class TelaRevista
         Console.WriteLine("------------------------------");
     }
 
-    public void Excluir()
-    {
-        Console.WriteLine("------------------------------");
-        Console.WriteLine("Exclusão de Revistas");
-        Console.WriteLine("------------------------------");
-
-        VisualizarTodos(false);
-
-        Console.WriteLine("------------------------------");
-        Console.Write("Digite o ID da revista que deseja excluir: ");
-        int idSelecionado = Convert.ToInt32(Console.ReadLine());
-
-        repositorioRevista.Excluir(idSelecionado);
-
-        Console.WriteLine($"O resitro \"{idSelecionado}\" foi excluído com sucesso!");
-        Console.WriteLine("------------------------------");
-    }
-
-    public void VisualizarTodos(bool deveexibirCabecalho)
+    public override void VisualizarTodos(bool deveexibirCabecalho)
     {
         if (deveexibirCabecalho)
         {
@@ -133,7 +79,7 @@ public class TelaRevista
     }
 
 
-    private Revista ObterDadosCadastrais()
+    protected override EntidadeBase ObterDadosCadastrais()
     {
         Console.Write("Digite o título da revista: ");
         string titulo = Console.ReadLine();
