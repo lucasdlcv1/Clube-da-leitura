@@ -1,142 +1,52 @@
 ﻿using ClubeDaLeitura.ConsoleApp.Compartilhado;
 using ClubeDaLeitura.ConsoleApp.ModuloAmigo;
-using ClubeDaLeitura.ConsoleApp.ModuloCaixa;
 using ClubeDaLeitura.ConsoleApp.ModuloEmprestimo;
-using ClubeDaLeitura.ConsoleApp.ModuloRevista;
-
-RepositorioCaixa repositorioCaixa = new RepositorioCaixa();
-RepositorioRevista repositorioRevista = new RepositorioRevista();
-RepositorioAmigo repositorioAmigo = new RepositorioAmigo();
-RepositorioEmprestimo repositorioEmprestimo = new RepositorioEmprestimo();
-
-
-Caixa caixaTeste = new Caixa("Ação", "Vermelho", 5);
-Revista revistaTeste = new Revista("Action Comics", 1, 1976, caixaTeste);
-Amigo amigoTeste = new Amigo("Lucas", "João", "123456789");
-Emprestimo emprestimoTeste = new Emprestimo(revistaTeste, amigoTeste);
-emprestimoTeste.Abrir();
-
-repositorioCaixa.Cadastrar(caixaTeste);
-repositorioRevista.Cadastrar(revistaTeste);
-repositorioAmigo.Cadastrar(amigoTeste);
-repositorioEmprestimo.Cadastrar(emprestimoTeste);
-
-TelaCaixa telaCaixa = new TelaCaixa(repositorioCaixa, repositorioRevista);
-TelaRevista telaRevista = new TelaRevista(repositorioRevista, repositorioCaixa);
-TelaAmigo telaAmigo = new TelaAmigo("Amigo", repositorioAmigo, repositorioEmprestimo);
-TelaEmprestimo telaEmprestimo = new TelaEmprestimo(repositorioEmprestimo, repositorioRevista, repositorioAmigo);
 
 TelaPrincipal telaPrincipal = new TelaPrincipal();
-
 
 while (true)
 {
 
-    string? opcaoMenuPrincipal = telaPrincipal.ObterOpcaoMenuPrincipal();
+    ITelaOpcoes? telaSelecionada = telaPrincipal.ObterOpcaoMenuPrincipal();
 
+    if (telaSelecionada == null)
+    {
+        break;
+    }
 
     while (true)
     {
 
-        if (opcaoMenuPrincipal == "1")
+        string? opcaoMenuInterno = telaSelecionada.ObterOpcaoMenu();
+
+        if (telaSelecionada is TelaBase)
         {
-            string? opcaoMenuInterno = telaCaixa.ObterOpcaoMenu();
+            TelaBase telaBase = (TelaBase)telaSelecionada;
 
             if (opcaoMenuInterno == "1")
-                telaCaixa.Cadastrar();
+                telaBase.Cadastrar();
 
             else if (opcaoMenuInterno == "2")
-                telaCaixa.Editar();
+                telaBase.Editar();
 
             else if (opcaoMenuInterno == "3")
-                telaCaixa.Excluir();
+                telaBase.Excluir();
 
             else if (opcaoMenuInterno == "4")
-                telaCaixa.VisualizarTodos(true);
+                telaBase.VisualizarTodos(true);
 
-            else if (opcaoMenuInterno == "5")
-                break;
-
-            else
+            else if (telaBase is TelaAmigo telaAmigo)
             {
-                Console.WriteLine("Opção inválida. Por favor, tente novamente.");
-                Console.ReadLine();
-                break;
+                if (opcaoMenuInterno == "5")
+                    telaAmigo.VisualizarEmprestimosAmigo();
             }
 
+            else if (opcaoMenuInterno == "S")
+                break;
         }
-        else if (opcaoMenuPrincipal == "2")
+
+        else if (telaSelecionada is TelaEmprestimo telaEmprestimo)
         {
-            //Console.Clear();
-            string? opcaoMenuInterno = telaRevista.ObterOpcaoMenu();
-
-            if (opcaoMenuInterno == "s")
-                break;
-
-            if (opcaoMenuInterno == "1")
-                telaRevista.Cadastrar();
-
-            else if (opcaoMenuInterno == "2")
-                telaRevista.Editar();
-
-            else if (opcaoMenuInterno == "3")
-                telaRevista.Excluir();
-
-            else if (opcaoMenuInterno == "4")
-                telaRevista.VisualizarTodos(true);
-
-            else if (opcaoMenuInterno == "5")
-                break;
-
-            else
-            {
-                Console.WriteLine("Opção inválida. Por favor, tente novamente.");
-                Console.ReadLine();
-                break;
-            }
-
-        }
-        else if (opcaoMenuPrincipal == "3")
-        {
-            string? opcaoMenuInterno = telaAmigo.ObterOpcaoMenu();
-
-            if (opcaoMenuInterno == "s")
-                break;
-
-            if (opcaoMenuInterno == "1")
-                telaAmigo.Cadastrar();
-
-            else if (opcaoMenuInterno == "2")
-                telaAmigo.Editar();
-
-            else if (opcaoMenuInterno == "3")
-                telaAmigo.Excluir();
-
-            else if (opcaoMenuInterno == "4")
-                telaAmigo.VisualizarTodos(true);
-
-            else if (opcaoMenuInterno == "5")
-                telaAmigo.VisualizarEmprestimosAmigo();
-
-            else if (opcaoMenuInterno == "6")
-                break;
-
-
-            else
-            {
-                Console.WriteLine("Opção inválida. Por favor, tente novamente.");
-                Console.ReadLine();
-                break;
-            }
-        }
-        // Lógica para gerenciar amigos
-        else if (opcaoMenuPrincipal == "4")
-        {
-            string? opcaoMenuInterno = telaEmprestimo.ObterOpcaoMenu();
-
-            if (opcaoMenuInterno == "s")
-                break;
-
             if (opcaoMenuInterno == "1")
                 telaEmprestimo.Abrir();
 
@@ -145,23 +55,7 @@ while (true)
 
             else if (opcaoMenuInterno == "3")
                 telaEmprestimo.VisualizarTodos(true);
-
-            else if (opcaoMenuInterno == "4")
-                break;
-
-            else
-            {
-                Console.WriteLine("Opção inválida. Por favor, tente novamente.");
-                Console.ReadLine();
-                break;
-            }
         }
-        // Lógica para gerenciar empréstimos
-        else
-        {
-            Console.WriteLine("Opção inválida. Por favor, tente novamente.");
-            break;
-        }
+
     }
-
 }
