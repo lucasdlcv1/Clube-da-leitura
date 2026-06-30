@@ -51,8 +51,8 @@ public class TelaRevista : TelaBase
         }
 
         Console.WriteLine(
-            "{0, -7} | {1, -25} | {2, -6} | {3, -20} | {4, -15}",
-            "ID", "Título", "Edição", "Ano de Publicação", "Caixa"
+            "{0, -7} | {1, -25} | {2, -6} | {3, -20} | {4, -15} | {5,-12}",
+            "ID", "Título", "Edição", "Ano de Publicação", "Caixa", "Status"
         );
 
         object[] registros = repositorioRevista.SelecionarTodos();
@@ -64,8 +64,8 @@ public class TelaRevista : TelaBase
             if (revista != null)
             {
                 Console.WriteLine(
-                    "{0, -7} | {1, -25} | {2, -6} | {3, -20} | {4, -15}",
-                    revista.Id, revista.Titulo, revista.NumeroEdicao, revista.AnoPublicacao, revista.Caixa?.Etiqueta ?? "Não alocada"
+                    "{0, -7} | {1, -25} | {2, -6} | {3, -20} | {4, -15} | {5,-12}",
+                    revista.Id, revista.Titulo, revista.NumeroEdicao, revista.AnoPublicacao, revista.Caixa?.Etiqueta, revista.Status.ToString()
                 );
             }
         }

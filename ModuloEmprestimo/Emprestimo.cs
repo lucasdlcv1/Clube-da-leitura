@@ -8,6 +8,7 @@ namespace ClubeDaLeitura.ConsoleApp.ModuloEmprestimo;
 
 public enum StatusEmprestimo
 {
+    Indefinido,
     Aberto,
     Concluido,
     Atrasado
@@ -31,6 +32,14 @@ public class Emprestimo : EntidadeBase
         }
     }
 
+    public bool EstaAberto
+    {
+        get
+        {
+            return Status == StatusEmprestimo.Aberto;
+        }
+    }
+
     public Emprestimo(Revista revista, Amigo amigo)
     {
         Id = GeradorDeIDs.ObterIdEmprestimo();
@@ -39,6 +48,18 @@ public class Emprestimo : EntidadeBase
 
         Revista = revista;
         Amigo = amigo;
+    }
+
+    public void Abrir()
+    {
+        Status = StatusEmprestimo.Aberto;
+        Revista.Emprestar();
+    }
+
+    public void Concluir()
+    {
+        Status = StatusEmprestimo.Concluido;
+        Revista.Devolver();
     }
 
     public override void Atualizar(EntidadeBase entidadeAtualizada)

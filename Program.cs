@@ -14,6 +14,7 @@ Caixa caixaTeste = new Caixa("Ação", "Vermelho", 5);
 Revista revistaTeste = new Revista("Action Comics", 1, 1976, caixaTeste);
 Amigo amigoTeste = new Amigo("Lucas", "João", "123456789");
 Emprestimo emprestimoTeste = new Emprestimo(revistaTeste, amigoTeste);
+emprestimoTeste.Abrir();
 
 repositorioCaixa.Cadastrar(caixaTeste);
 repositorioRevista.Cadastrar(revistaTeste);
@@ -22,7 +23,7 @@ repositorioEmprestimo.Cadastrar(emprestimoTeste);
 
 TelaCaixa telaCaixa = new TelaCaixa(repositorioCaixa, repositorioRevista);
 TelaRevista telaRevista = new TelaRevista(repositorioRevista, repositorioCaixa);
-TelaAmigo telaAmigo = new TelaAmigo("Amigo", repositorioAmigo);
+TelaAmigo telaAmigo = new TelaAmigo("Amigo", repositorioAmigo, repositorioEmprestimo);
 TelaEmprestimo telaEmprestimo = new TelaEmprestimo(repositorioEmprestimo, repositorioRevista, repositorioAmigo);
 
 TelaPrincipal telaPrincipal = new TelaPrincipal();
@@ -115,7 +116,11 @@ while (true)
                 telaAmigo.VisualizarTodos(true);
 
             else if (opcaoMenuInterno == "5")
+                telaAmigo.VisualizarEmprestimosAmigo();
+
+            else if (opcaoMenuInterno == "6")
                 break;
+
 
             else
             {

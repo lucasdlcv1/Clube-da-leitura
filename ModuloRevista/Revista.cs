@@ -4,12 +4,27 @@ using ClubeDaLeitura.ConsoleApp.Utilidades;
 
 namespace ClubeDaLeitura.ConsoleApp.ModuloRevista;
 
+public enum StatusRevista
+{
+    Disponivel,
+    Emprestada,
+    Reservada
+}
 public class Revista : EntidadeBase
 {
     public string? Titulo { get; private set; }
     public int NumeroEdicao { get; private set; }
     public int AnoPublicacao { get; private set; }
+
+    public StatusRevista Status { get; private set; } = StatusRevista.Disponivel;
     public Caixa? Caixa { get; private set; }
+    public bool EstaDisponivel
+    {
+        get
+        {
+            return Status == StatusRevista.Disponivel;
+        }
+    }
 
     public Revista(string? titulo, int numeroEdicao, int anoPublicacao, Caixa? caixa)
     {
@@ -20,14 +35,15 @@ public class Revista : EntidadeBase
         Caixa = caixa;
     }
 
-    public void Atualizar(Revista revistaAtualizada)
+    public void Emprestar()
     {
-        Titulo = revistaAtualizada.Titulo;
-        NumeroEdicao = revistaAtualizada.NumeroEdicao;
-        AnoPublicacao = revistaAtualizada.AnoPublicacao;
-        Caixa = revistaAtualizada.Caixa;
+        Status = StatusRevista.Emprestada;
     }
 
+    public void Devolver()
+    {
+        Status = StatusRevista.Disponivel;
+    }
     public override void Atualizar(EntidadeBase entidadeAtualizada)
     {
         Revista revistaAtualizada = (Revista)entidadeAtualizada;
